@@ -1,0 +1,22 @@
+[
+  {
+    "externalKey": "demo-product-a",
+    "name": "报表试用包",
+    "code": "DEMO-A",
+    "category": "service",
+    "unit": "套",
+    "listPrice": 1200.5,
+    "description": "合成服务样本",
+    "specification": "两站点"
+  },
+  {
+    "externalKey": "demo-product-b",
+    "name": "培训服务包",
+    "code": "DEMO-B",
+    "category": "service",
+    "unit": "套",
+    "listPrice": 800,
+    "description": "合成服务样本",
+    "specification": "三项练习"
+  }
+]

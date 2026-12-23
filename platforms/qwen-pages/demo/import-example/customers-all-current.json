@@ -1,0 +1,18 @@
+[
+  {
+    "externalKey": "demo-customer-a",
+    "name": "示例甲",
+    "shortName": "示例甲",
+    "industry": "演示行业",
+    "region": "示例区甲",
+    "remark": "合成样例"
+  },
+  {
+    "externalKey": "demo-customer-b",
+    "name": "示例乙",
+    "shortName": "示例乙",
+    "industry": "演示行业",
+    "region": "示例区乙",
+    "remark": "合成样例"
+  }
+]

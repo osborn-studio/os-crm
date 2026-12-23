@@ -1,4 +1,4 @@
-/** Public-tree guard: no business installation, private exports, or non-TIANYU data packs. */
+/** Public-tree guard: no business installation, private exports, or unreviewed data packs. */
 import assert from 'node:assert/strict';
 import { gunzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
@@ -15,6 +15,11 @@ const candidates = [
       .filter(Boolean),
   ),
 ].filter(existsSync);
+// Pin only manually reviewed Qwen DDL, sample data and the empty configuration template.
+// No other platform gets an exception to the root data-file rules.
+const qwenRoot = 'platforms/qwen-pages/';
+const reviewed = JSON.parse(readFileSync('scripts/qwen-public-files.json', 'utf8'));
+const pending = new Set(Object.keys(reviewed));
 let bytes = 0;
 for (const file of candidates) {
   assert(!lstatSync(file).isSymbolicLink(), 'Review symlink before publishing: ' + file);
@@ -36,10 +41,21 @@ for (const file of candidates) {
       ),
     'Private path: ' + file,
   );
-  assert(!/(?:^|\/)\.env(?:$|\.)/.test(file) || file === '.env.example', 'Environment file: ' + file);
+  const relative = file.startsWith(qwenRoot) ? file.slice(qwenRoot.length) : null;
+  const qwenReviewed = relative !== null && Object.hasOwn(reviewed, relative);
+  if (qwenReviewed) {
+    assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'), reviewed[relative], 'Review changes: ' + file);
+    pending.delete(relative);
+  }
+  if (relative !== null) {
+    const isSource = /\.(?:ts|tsx|mjs|css|html|md)$/.test(relative);
+    const isConfig = ['package.json', 'package-lock.json', 'tsconfig.json', '.gitignore'].includes(relative);
+    assert(isSource || isConfig || qwenReviewed, 'Unreviewed Qwen file: ' + file);
+  }
+  assert(!/(?:^|\/)\.env(?:$|\.)/.test(file) || file === '.env.example' || (relative === '.env.example' && qwenReviewed), 'Environment file: ' + file);
   assert(!/\.(?:crmbackup|pem|key|dump|sqlite3?|xlsx?|zip|sql\.gz)$/i.test(file), 'Private/data archive: ' + file);
   if (file.endsWith('.sql'))
-    assert(file.startsWith('packages/database/prisma/migrations/'), 'Only schema migrations may be SQL files');
+    assert(file.startsWith('packages/database/prisma/migrations/') || qwenReviewed, 'Unreviewed SQL: ' + file);
   if (file.endsWith('.jsonl.gz')) assert.equal(file, 'demo/tianyu/data.jsonl.gz');
   if (file.endsWith('.tar.gz'))
     assert(
@@ -48,13 +64,14 @@ for (const file of candidates) {
     );
   const data = readFileSync(file);
   bytes += data.length;
-  if (/\.(?:ts|tsx|mjs|py|json|jsonl|md|html|yml|yaml|txt|example)$/.test(file)) {
+  if (relative !== null || /\.(?:ts|tsx|mjs|py|json|jsonl|md|html|yml|yaml|txt|example)$/.test(file)) {
     const text = data.toString('utf8');
     assert(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text), 'Private key marker: ' + file);
     assert(!/\bsk-[A-Za-z0-9_-]{24,}\b/.test(text), 'API credential-like content: ' + file);
     assert(!/\/Users\/(?!example\b|YOUR_USER\b)[a-zA-Z][^\s"<>]+/.test(text), 'Machine-specific home path: ' + file);
   }
 }
+assert.deepEqual([...pending], [], 'Reviewed Qwen assets missing from tree');
 const scratch = mkdtempSync(join(tmpdir(), 'crm-public-audit-'));
 try {
   const expected = exportData(scratch),
@@ -81,7 +98,7 @@ console.log(
     status: 'PASS',
     files: candidates.length,
     bytes,
-    publicBusinessData: 'TIANYU fictional only',
+    publicBusinessData: 'TIANYU and Qwen synthetic examples only',
     machineConfigurationIncluded: false,
     privateExportsIncluded: false,
   }),
