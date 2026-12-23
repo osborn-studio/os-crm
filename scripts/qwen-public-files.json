@@ -1,0 +1,15 @@
+{
+  ".env.example": "988c0d7c6f778ddd9e7980ad607b72b9397b772697a319b2f3bcc0469e53c88a",
+  "database/schema.sql": "ff095a778d6457daf8462198c88efec1f2f5e02e9262a7d9cc44ed9052bb6a8d",
+  "demo/import-example/action-ledger.json": "06491cd7f46b04c1804c0ebd012a56f8cce79201303dc25f1035857b1c6ffdfe",
+  "demo/import-example/business-delta-20261116.json": "a9cc306cc98d739a0e8387ebf20cf59c680b1c9419c0ab1a11c4a5d92b615c85",
+  "demo/import-example/customers-all-current.json": "eba446009a14fc3a8cd2c9884b6b539e25ab4cf19412f1dc4d44638f0b8cf587",
+  "demo/import-example/history-followups.json": "a8394417af0d35883b5bac45dff0721b94f4b34944ae325fcb0b0833829c9b73",
+  "demo/import-example/knowledge-portable.json": "8c30fb7157dd09399480db3270c3fcf365966d0c1c79c3ff928c0c1130e9e991",
+  "demo/import-example/products-catalogue.json": "45daa4d7a8c40df5c09ccfc2ba623971bb7f2dcf9023746cc2df4593a32db1a3",
+  "demo/import-example/projects.json": "5fd7522ae579fdad6f48f6035f6ea1ae739488aaa2800e70ba329bd5211ac91f",
+  "demo/synthetic-seed.sql": "c59abb7d8054fd10716c18cbfb0c981c6c6775d6f3c8d1a87a59c11ef2cb68bf",
+  "scripts/migration-approval-transfer.sql": "1e64dc3e9d0f342bac3bf3fbe315dc836304e84c5a6a6fc0b0dd234d2ab048bd",
+  "scripts/migration-contract-changes.sql": "fe23fc6cf4d25ce03df57344f5c01af60fa6a391502cc9c5082f06a6205439b5",
+  "scripts/migration-evidence.sql": "2174b55a443253bc20756bd60763936dda7b22c61d403509f66c4b61156ad6fd"
+}
