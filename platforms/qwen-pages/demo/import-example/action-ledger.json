@@ -1,0 +1,26 @@
+[
+  {
+    "externalKey": "demo-action-a",
+    "customerKey": "demo-customer-a",
+    "targetType": "customer",
+    "title": "提交两个站点的试用方案",
+    "content": "确认试用范围为两个站点。",
+    "plannedDate": "2030-04-10",
+    "priority": "normal",
+    "status": "pending",
+    "assigneeName": "示例销售甲",
+    "source": "evidence"
+  },
+  {
+    "externalKey": "demo-action-b",
+    "customerKey": "demo-customer-b",
+    "targetType": "customer",
+    "title": "发送培训练习清单",
+    "content": "确认培训包含三个练习。",
+    "plannedDate": "2030-04-11",
+    "priority": "normal",
+    "status": "done",
+    "assigneeName": "示例销售乙",
+    "source": "evidence"
+  }
+]

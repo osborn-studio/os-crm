@@ -1,0 +1,38 @@
+[
+  {
+    "externalKey": "demo-followup-a",
+    "customerKey": "demo-customer-a",
+    "targetType": "customer",
+    "method": "other",
+    "occurredAt": "2030-04-08T10:00:00+08:00",
+    "content": "示例甲想先在两个测试站点试用报表。",
+    "result": "确认试用范围为两个站点。",
+    "nextAction": "提交两个站点的试用方案",
+    "nextFollowAt": "2030-04-10T10:00:00+08:00",
+    "evidence": {
+      "knowledgeKey": "demo-knowledge-a",
+      "productKey": "demo-product-a",
+      "caseKey": "demo-case-a",
+      "synthetic": true
+    },
+    "sourceFingerprint": "f91156d0564260ed9fed1f003c327f9007b608d95e9e319ba60bec338ad65048"
+  },
+  {
+    "externalKey": "demo-followup-b",
+    "customerKey": "demo-customer-b",
+    "targetType": "customer",
+    "method": "other",
+    "occurredAt": "2030-04-09T10:00:00+08:00",
+    "content": "示例乙需要一场线上操作培训。",
+    "result": "确认培训包含三个练习。",
+    "nextAction": "发送培训练习清单",
+    "nextFollowAt": "2030-04-11T10:00:00+08:00",
+    "evidence": {
+      "knowledgeKey": "demo-knowledge-b",
+      "productKey": "demo-product-b",
+      "caseKey": "demo-case-b",
+      "synthetic": true
+    },
+    "sourceFingerprint": "2d68bef7052323d0e8daa7a4a20c68c1aba41b4d51da87300065099eb4137bff"
+  }
+]

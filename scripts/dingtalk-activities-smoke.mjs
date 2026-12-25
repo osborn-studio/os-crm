@@ -35,10 +35,12 @@ function sql(statement){const url=new URL(env.DATABASE_URL),r=spawnSync(process.
 async function start(){api=spawn(process.execPath,['apps/api/dist/main.js'],{env,stdio:['ignore','pipe','pipe']});api.stdout.on('data',b=>{log=(log+b).slice(-20000);});api.stderr.on('data',b=>{log=(log+b).slice(-20000);});for(let i=0;i<150;i++){try{if((await fetch(base+'/health/ready')).ok)return;}catch{}await delay(150);}throw Error('API not ready '+log.slice(-1000));}
 async function waitJob(jobId,status='sent'){for(let i=0;i<200;i++){const job=await db.activitySyncJob.findUniqueOrThrow({where:{id:jobId}});if(job.status!=='dispatching'){eq(job.status,status,'durable job '+job.error);return job;}await delay(100);}throw Error('job not complete');}
 const login=async username=>(await call('/auth/login',undefined,200,{tenantCode:env.TENANT_CODE,username,password})).accessToken;
-// Unlinked calendar entries appear in preview only from 7 days ago to 93 days ahead.
-// Anchor once so every fixture and list query shares the same UTC day across midnight.
-const fixtureDay = new Date().setUTCHours(0, 0, 0, 0);
-const fixtureTime = (hours, minutes = 0) => new Date(fixtureDay + (hours * 60 + minutes) * 60000).toISOString();
+// Keep the fixture inside the rolling activity preview window even across UTC month/year boundaries.
+const fixtureDay = new Date();
+fixtureDay.setUTCHours(0, 0, 0, 0);
+fixtureDay.setUTCDate(fixtureDay.getUTCDate() + 2);
+const fixtureTime = (hours, minutes = 0, days = 0) =>
+  new Date(fixtureDay.getTime() + ((days * 24 + hours) * 60 + minutes) * 60_000).toISOString();
 const data=(title,changes={})=>({title:'【测试】'+title,description:'合成数据，无外部真实发送',location:'测试地点',startsAt:fixtureTime(4),endsAt:fixtureTime(4, 30),freeBusy:'free',status:'scheduled',...changes});
 const create=async(title,token,changes={})=>call('/calendar',token,201,{requestKey:randomUUID(),data:data(title,changes)});
 const modify=async(entry,token,changes)=>call('/calendar/'+entry.id,token,200,{requestKey:randomUUID(),expectedUpdatedAt:entry.updatedAt,data:{...data('placeholder'),...entry,...changes,id:undefined,tenantId:undefined,ownerId:undefined,revision:undefined,origin:undefined,externalId:undefined,externalSnapshot:undefined,createdAt:undefined,updatedAt:undefined}},'PUT');
@@ -68,16 +70,16 @@ try{
   await call('/calendar',token,400,{requestKey:randomUUID(),data:{...data('伪造归属'),ownerId:second.id}});
   await call('/calendar',token,400,{requestKey:randomUUID(),data:data('无效日期',{startsAt:'2026-02-30T12:00:00Z'})});
   await call('/calendar',bt,403,{requestKey:randomUUID(),data:data('老板只读')});
-  const from=fixtureTime(0),until=fixtureTime(24);
+  const from=fixtureTime(0, 0, -15),until=fixtureTime(0, 0, 15);
   const list=await call('/calendar?from='+from+'&until='+until,token);eq(list.items.map(r=>r.id),[c.id],'even administrator only reads own personal calendar');
-  await call('/calendar?from='+from+'&until='+fixtureTime(94 * 24),token,400);
+  await call('/calendar?from='+from+'&until='+fixtureTime(0, 0, 380),token,400);
   await call('/calendar/'+other.id,token,404,{requestKey:randomUUID(),expectedUpdatedAt:other.updatedAt,data:data('越权改期')},'PUT');
   await call('/calendar/0',token,400,{requestKey:randomUUID(),data:data('无效零编号')},'PUT');
   const raceEntry=await create('并发改期',token);
   const races=await Promise.all(['A','B'].map(title=>call('/calendar/'+raceEntry.id,token,null,{requestKey:randomUUID(),expectedUpdatedAt:raceEntry.updatedAt,data:data('并发改期'+title)},'PUT')));
   eq(races.map(r=>r.status).sort(),[200,409],'parallel calendar edits have exactly one version winner');eq((await db.calendarEntry.findUniqueOrThrow({where:{id:raceEntry.id}})).revision,2,'lost update cannot bypass monotonic calendar version');
   const originalJobs=await db.activitySyncJob.count();const scan=await call(root+'/preview',token),r=scan.items.find(p=>p.sourceId===c.id&&p.kind==='calendar');
-  ok(r,'first calendar entry is included in the sync preview');
+  ok(r, 'new calendar event is visible in the activity preview window');
   eq(await db.activitySyncJob.count(),originalJobs,'preview creates no local outbox or remote records');eq(Object.keys(remote().calendars).length,0,'preview makes no remote writes');
   await call(root+'/prepare',token,404,{requestKey:randomUUID(),rows:[{kind:'calendar',sourceId:c.id,sourceVersion:r.sourceVersion},{kind:'calendar',sourceId:other.id,sourceVersion:r.sourceVersion}]});
   eq(await db.activitySyncJob.count(),originalJobs,'batch failure rolls back all prepared jobs');

@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "key": "demo-knowledge-a",
+      "kind": "project",
+      "title": "示例甲需求",
+      "summary": "示例甲想先在两个测试站点试用报表。",
+      "customerKey": "demo-customer-a",
+      "sources": [],
+      "content": {
+        "synthetic": true,
+        "customerKey": "demo-customer-a",
+        "caseKey": "demo-case-a",
+        "productKey": "demo-product-a",
+        "result": "确认试用范围为两个站点。"
+      }
+    },
+    {
+      "key": "demo-knowledge-b",
+      "kind": "project",
+      "title": "示例乙需求",
+      "summary": "示例乙需要一场线上操作培训。",
+      "customerKey": "demo-customer-b",
+      "sources": [],
+      "content": {
+        "synthetic": true,
+        "customerKey": "demo-customer-b",
+        "caseKey": "demo-case-b",
+        "productKey": "demo-product-b",
+        "result": "确认培训包含三个练习。"
+      }
+    }
+  ]
+}
