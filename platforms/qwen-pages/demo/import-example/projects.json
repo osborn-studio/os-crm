@@ -1,0 +1,20 @@
+[
+  {
+    "case_key": "demo-case-a",
+    "customer": "示例甲",
+    "customer_key": "demo-customer-a",
+    "project": "报表试用包",
+    "channel": "演示",
+    "action": "提交两个站点的试用方案",
+    "notes": "合成项目甲"
+  },
+  {
+    "case_key": "demo-case-b",
+    "customer": "示例乙",
+    "customer_key": "demo-customer-b",
+    "project": "培训服务包",
+    "channel": "演示",
+    "action": "发送培训练习清单",
+    "notes": "合成项目乙"
+  }
+]

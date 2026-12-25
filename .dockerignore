@@ -13,3 +13,4 @@ deploy/*.env
 backups
 *.zip
 *.log
+platforms/qwen-pages/
