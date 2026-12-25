@@ -3,6 +3,7 @@ dist/
 build/
 .turbo/
 coverage/
+__pycache__/
 *.tsbuildinfo
 .env
 .env.local
