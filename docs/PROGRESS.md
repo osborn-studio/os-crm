@@ -1,5 +1,11 @@
 # 当前版本与验证记录
 
+## 2026-12-25
+
+主干 `cded59d` 的生产依赖审计仅报告 Axios 的 GHSA-26pv-57r2-4g6r。将本地安装版 Web 的 Axios 最低版本提高到 1.22.0，锁定版本从 1.21.0 升至 1.22.0。千问 Pages 目录及其独立锁文件未改动。
+
+本地 Node 24.24.0、pnpm 11.25.0 下，冻结锁文件安装、`pnpm check`（422 项 API 测试、51 项 Node 测试）和 `pnpm public:audit` 通过。生产依赖审计无已知漏洞，全量审计保留 6 个中危告警。本次未在本地运行 MySQL 和 Docker 作业，下一步核对 #43 的远端集成检查。
+
 ## 2026-12-23
 
 同步[千问 Pages 个人版 V43](../platforms/qwen-pages/README.md)，保留根目录的 NestJS 与 MySQL 安装方式。云端版独立保存 React、Node.js、锁文件、数据库结构、迁移、导入工具、原有测试和补充合成样例。原发布后端及重建前端的三个摘要与发布记录相符，见[核验说明](../platforms/qwen-pages/docs/release.md)。
